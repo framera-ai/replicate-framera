@@ -1,0 +1,9 @@
+# Framera AI film on Replicate. Runs on CPU: the film is made by the Framera API, this model only
+# sends the request with the caller's own Framera key, waits, and returns the finished MP4.
+build:
+  gpu: false
+  python_version: "3.12"
+  python_packages:
+    - "framera==1.0.3"
+    - "requests==2.32.3"
+predict: "predict.py:Predictor"

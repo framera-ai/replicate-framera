@@ -1,0 +1,18 @@
+# Publishes this model to Replicate. Run it from the Actions tab (Run workflow).
+# Needs the repository secret REPLICATE_API_TOKEN and the variable REPLICATE_MODEL (owner/name).
+name: Push to Replicate
+
+on:
+  workflow_dispatch:
+
+jobs:
+  push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: replicate/setup-cog@v2
+        with:
+          token: ${{ secrets.REPLICATE_API_TOKEN }}
+      - name: Push the model
+        run: cog push "r8.im/${{ vars.REPLICATE_MODEL }}"
