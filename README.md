@@ -1,4 +1,6 @@
-# Framera AI film on Replicate
+# Framera AI: text to video and image to video on Replicate
+
+**[Run it on Replicate: framera/text-to-video](https://replicate.com/framera/text-to-video)**
 
 **Finished AI films from one prompt.** This model makes a complete film with the [Framera AI](https://developer.framera.ai) API: it writes the scenes, keeps the characters consistent, adds dialogue, sound and music, and cuts it together, up to a minute long in 480p, 720p or 1080p.
 
@@ -7,7 +9,7 @@ Highest quality, lowest price.
 ## Use it
 
 1. Create a Framera API key at [developer.framera.ai](https://developer.framera.ai/console/keys) and add credits to your balance.
-2. Open the model on Replicate, paste your key into **api_key**, write a prompt and press **Run**.
+2. Open [framera/text-to-video](https://replicate.com/framera/text-to-video), paste your key into **api_key**, write a prompt and press **Run**.
 3. The finished MP4 appears in the player when the film is done.
 
 Inputs:
