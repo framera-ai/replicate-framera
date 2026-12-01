@@ -11,8 +11,14 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
-      - uses: replicate/setup-cog@v2
-        with:
-          token: ${{ secrets.REPLICATE_API_TOKEN }}
+      - name: Install Cog
+        run: |
+          sudo curl -fsSL -o /usr/local/bin/cog "https://github.com/replicate/cog/releases/latest/download/cog_$(uname -s)_$(uname -m)"
+          sudo chmod +x /usr/local/bin/cog
+          cog --version
+      - name: Log in to Replicate
+        env:
+          REPLICATE_API_TOKEN: ${{ secrets.REPLICATE_API_TOKEN }}
+        run: echo "$REPLICATE_API_TOKEN" | cog login --token-stdin
       - name: Push the model
         run: cog push "r8.im/${{ vars.REPLICATE_MODEL }}"
