@@ -1,4 +1,4 @@
-# Framera AI film on Replicate. Runs on CPU: the film is made by the Framera API, this model only
+# Odyssey 1 Ultra by Framera on Replicate. Runs on CPU: the video is made by the Framera API, this model only
 # sends the request with the caller's own Framera key, waits, and returns the finished MP4.
 build:
   gpu: false
